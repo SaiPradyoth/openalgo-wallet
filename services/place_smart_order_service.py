@@ -147,6 +147,16 @@ def place_smart_order_with_auth(
         ))
         return False, error_response, 400
 
+    # Wallet guard: only engages when the order names a wallet_tier, so every
+    # order that does not opt in is unaffected. See services/wallet/guard.py.
+    from services.wallet.guard import maybe_enforce_from_order_data
+
+    wallet_outcome = maybe_enforce_from_order_data(
+        order_data, api_key, is_live=not get_analyze_mode()
+    )
+    if wallet_outcome is not None:
+        return wallet_outcome
+
     # If in analyze mode, route to sandbox for sandbox trading
     if get_analyze_mode():
         from services.sandbox_service import sandbox_place_smart_order

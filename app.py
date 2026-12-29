@@ -86,6 +86,7 @@ from blueprints.ivchart import ivchart_bp  # Import the IV chart blueprint
 from blueprints.ivsmile import ivsmile_bp  # Import the IV Smile blueprint
 from blueprints.latency import latency_bp  # Import the latency blueprint
 from blueprints.leverage import leverage_bp  # Import the leverage blueprint
+from blueprints.wallet import wallet_bp  # Import the wallet blueprint
 from blueprints.log import log_bp
 from blueprints.logging import logging_bp  # Import the logging blueprint
 from blueprints.master_contract_status import (
@@ -155,6 +156,7 @@ from database.strategy_module_db import init_db as ensure_strategy_module_tables
 from database.symbol import init_db as ensure_master_contract_tables_exists
 from database.traffic_db import init_logs_db as ensure_traffic_logs_exists
 from database.user_db import init_db as ensure_user_tables_exists
+from database.wallet_db import init_db as ensure_wallet_tables_exists
 from database.watchlist_db import init_db as ensure_watchlist_tables_exists
 from database.whatsapp_db import (
     get_bot_config as get_whatsapp_bot_config,  # noqa: F401  (triggers module-level init_db)
@@ -341,6 +343,13 @@ def create_app():
     app.register_blueprint(traffic_bp)
     app.register_blueprint(latency_bp)
     app.register_blueprint(leverage_bp)  # Register Leverage blueprint
+    app.register_blueprint(wallet_bp)  # Register Wallet blueprint
+    try:
+        from services.wallet import nightly_summary as wallet_nightly_summary
+
+        wallet_nightly_summary.start()
+    except Exception:
+        logger.exception("Could not start the wallet nightly summary scheduler")
     app.register_blueprint(health_bp)  # Register Health monitoring blueprint
     app.register_blueprint(strategy_module_bp)  # Register Strategy Module blueprint
     app.register_blueprint(master_contract_status_bp)
@@ -828,6 +837,7 @@ def setup_environment(app):
                 ("Latency DB", ensure_latency_tables_exists),
                 ("Sandbox DB", ensure_sandbox_tables_exists),
                 ("Strategy Module DB", ensure_strategy_module_tables_exists),
+                ("Wallet DB", ensure_wallet_tables_exists),
                 ("Action Center DB", ensure_action_center_tables_exists),
                 ("Chart Prefs DB", ensure_chart_prefs_tables_exists),
                 ("Market Calendar DB", ensure_market_calendar_tables_exists),

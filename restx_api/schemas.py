@@ -46,6 +46,9 @@ class OrderSchema(Schema):
     underlying_ltp = fields.Float(
         missing=None, allow_none=True
     )  # Optional: passed from options order for execution reference
+    wallet_tier = fields.Str(
+        missing=None, allow_none=True
+    )  # Optional: opts this order into the wallet guard (services/wallet/guard.py)
 
     @post_load
     def coerce_quantity(self, data, **kwargs):
@@ -78,6 +81,9 @@ class SmartOrderSchema(Schema):
         missing=0,
         validate=validate.Range(min=0, error="Disclosed quantity must be a non-negative integer."),
     )
+    wallet_tier = fields.Str(
+        missing=None, allow_none=True
+    )  # Optional: opts this order into the wallet guard (services/wallet/guard.py)
 
     @post_load
     def coerce_quantity(self, data, **kwargs):

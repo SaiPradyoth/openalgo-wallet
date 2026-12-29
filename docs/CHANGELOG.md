@@ -8,6 +8,31 @@ fix, live in [docs/releases](releases/).
 
 ## [Unreleased]
 
+### Wallet-capped auto-trading, with a nightly AI debrief
+
+- **New `/wallet` page.** Set a capital ceiling, split it into named risk
+  tiers (each a percentage of the wallet's *current* balance, recomputed on
+  every order so a loss shrinks every tier automatically and a gain grows
+  them proportionally), and an optional wallet-wide and per-tier daily loss
+  limit, max open positions, and order-rate ceiling.
+- **A deterministic strategy opts in with `wallet_tier`.** Any order to
+  `/api/v1/placeorder` or `/api/v1/placesmartorder` that names a
+  `wallet_tier` is checked and, on approval, reserved against that tier
+  before it reaches Sandbox or your broker (`services/wallet/guard.py`).
+  Every other order is unaffected - this is opt-in. A new starting template,
+  `.claude/skills/python-strategy/templates/wallet_managed_ema.py`, shows
+  the pattern end to end.
+- **A nightly summary** after market close: a plain-English recap of the
+  day's trades and P&L, and a restatement of the strategy's own plan for
+  tomorrow (never a new trade idea from the model) - saved at `/wallet` and
+  pushed to Telegram/Slack/Discord if already configured.
+- **Switching to Live requires an explicit acknowledgement**, recorded with
+  a timestamp. New wallets start in Sandbox. See
+  [docs/WALLET_AUTOTRADER.md](../docs/WALLET_AUTOTRADER.md) for the no-custody
+  model and how this stays inside SEBI's retail self-use rules.
+- **Upgrade:** run `uv run upgrade/migrate_wallet.py` (or `migrate_all.py`)
+  to create the four new tables. Nothing existing changes behaviour.
+
 ### The charting page is now Charts, at `/charts`
 
 - **Charts replaces Trading** as the page's name in the side rail, the top bar,

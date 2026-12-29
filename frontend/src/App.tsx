@@ -120,6 +120,9 @@ const FlowKeyboardShortcuts = lazy(() => import('@/pages/flow/FlowKeyboardShortc
 // Leverage page (crypto brokers only)
 const Leverage = lazy(() => import('@/pages/Leverage'))
 
+// Wallet-capped auto-trading control surface
+const Wallet = lazy(() => import('@/pages/Wallet'))
+
 /** Route guard: only renders children if leverage_config is true, else redirects to dashboard */
 function LeverageRoute() {
   const capabilities = useBrokerStore((s) => s.capabilities)
@@ -308,6 +311,8 @@ function App() {
                 <Route path="/flow/shortcuts" element={<FlowKeyboardShortcuts />} />
                 {/* Leverage Configuration (crypto brokers only) */}
                 <Route path="/leverage" element={<LeverageRoute />} />
+                {/* Wallet-capped auto-trading */}
+                <Route path="/wallet" element={<Wallet />} />
                 {/* Phase 7: Admin */}
                 <Route path="/admin" element={<AdminIndex />} />
                 <Route path="/admin/freeze" element={<FreezeQty />} />

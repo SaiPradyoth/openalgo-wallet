@@ -10,6 +10,14 @@
 
 </div>
 
+## This fork: Wallet-Capped Auto-Trading
+
+This is a fork of [marketcalls/openalgo](https://github.com/marketcalls/openalgo) that adds a wallet-capped automated trading feature: set a capital ceiling and risk tiers, run a deterministic strategy that trades automatically within those hard caps, and get a nightly plain-English summary of what happened and the plan for tomorrow.
+
+**This software never holds, moves, or has custody of your money.** Setting a "wallet" here does not deposit money anywhere — it tells your own, already-connected broker account the maximum an automated strategy running on your own machine may use. Your money stays at your broker the entire time. Clone this repo, run it on your own computer or server, connect your own broker account (Zerodha, Groww, AngelOne, or any of the other 39 supported brokers), and you're trading against your own funds with your own keys — nothing centralized, nothing shared.
+
+Read **[docs/WALLET_AUTOTRADER.md](docs/WALLET_AUTOTRADER.md)** before connecting a broker or setting a wallet amount — it explains the no-custody model, how the risk tiers work, how this stays inside SEBI's retail self-use rules, and what the feature does not do yet.
+
 ## What is OpenAlgo?
 
 OpenAlgo is a free, open source, self-hosted **trading platform**, not just a broker bridge. Built on Python Flask + React 19, it gives traders a full-stack environment to **design, host, and execute strategies** through **39 broker plugins**, including Dhan Sandbox and Delta Exchange for crypto derivatives. Whether you write Python, prefer drag-and-drop, or trade options, OpenAlgo provides a common interface without tying strategy code to one adapter.
