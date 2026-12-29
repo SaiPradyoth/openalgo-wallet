@@ -18,6 +18,16 @@ This is a fork of [marketcalls/openalgo](https://github.com/marketcalls/openalgo
 
 Read **[docs/WALLET_AUTOTRADER.md](docs/WALLET_AUTOTRADER.md)** before connecting a broker or setting a wallet amount — it explains the no-custody model, how the risk tiers work, how this stays inside SEBI's retail self-use rules, and what the feature does not do yet.
 
+### Windows setup in one command
+
+If you're on Windows, clone this repo and run:
+
+```powershell
+.\setup.ps1
+```
+
+It checks for Python, Node, and `uv` (installing `uv` itself if missing, and specifically catching the Windows Store's fake `python.exe` that often hides a real Python install), installs backend and frontend dependencies, creates `.env`, and applies database migrations. Every step is safe to re-run. Add `-Start` to also launch the app when it finishes: `.\setup.ps1 -Start`. If Python or Node themselves aren't installed yet, it tells you exactly what to install and where from, then re-run the script.
+
 ## What is OpenAlgo?
 
 OpenAlgo is a free, open source, self-hosted **trading platform**, not just a broker bridge. Built on Python Flask + React 19, it gives traders a full-stack environment to **design, host, and execute strategies** through **39 broker plugins**, including Dhan Sandbox and Delta Exchange for crypto derivatives. Whether you write Python, prefer drag-and-drop, or trade options, OpenAlgo provides a common interface without tying strategy code to one adapter.
