@@ -60,6 +60,7 @@ from .synthetic_future import api as synthetic_future_ns
 from .telegram_bot import api as telegram_ns
 from .ticker import api as ticker_ns
 from .tradebook import api as tradebook_ns
+from .wallet import api as wallet_ns
 from .webhook_alerts import discord_ns, slack_ns
 from .whatsapp_bot import api as whatsapp_ns
 
@@ -107,6 +108,7 @@ api.add_namespace(discord_ns, path="/discord")
 api.add_namespace(margin_ns, path="/margin")
 api.add_namespace(charges_ns, path="/charges")
 api.add_namespace(instruments_ns, path="/instruments")
+api.add_namespace(wallet_ns, path="/wallet")
 api.add_namespace(chart_ns, path="/chart")
 api.add_namespace(market_holidays_ns, path="/market/holidays")
 api.add_namespace(market_timings_ns, path="/market/timings")

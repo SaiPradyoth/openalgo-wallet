@@ -23,6 +23,7 @@ import {
   Settings,
   TrendingUp,
   User,
+  Wallet,
   Workflow,
   Wrench,
   Zap,
@@ -89,6 +90,7 @@ export const profileMenuItems: NavItem[] = [
   { href: '/search/token', label: 'Search', icon: Search },
   { href: '/sandbox', label: 'Sandbox', icon: FlaskConical },
   { href: '/leverage', label: 'Leverage', icon: Gauge },
+  { href: '/wallet', label: 'Wallet', icon: Wallet },
   { href: '/admin', label: 'Admin', icon: Settings },
 ]
 
@@ -159,6 +161,7 @@ export const navGroups: NavGroup[] = [
       entry('/apikey'),
       entry('/devices'),
       entry('/leverage'),
+      entry('/wallet'),
       entry('/admin'),
       entry('/profile'),
       { ...externalLinks.docs, external: true },

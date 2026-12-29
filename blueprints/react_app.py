@@ -741,6 +741,12 @@ def react_leverage():
     return serve_react_app()
 
 
+# Wallet-capped auto-trading
+@react_bp.route("/wallet", strict_slashes=False)
+def react_wallet():
+    return serve_react_app()
+
+
 # Telegram - Dashboard
 @react_bp.route("/telegram", strict_slashes=False)
 def react_telegram_index():

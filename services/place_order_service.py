@@ -151,6 +151,16 @@ def place_order_with_auth(
 
     api_key = original_data.get("apikey", "")
 
+    # Wallet guard: only engages when the order names a wallet_tier, so every
+    # order that does not opt in is unaffected. See services/wallet/guard.py.
+    from services.wallet.guard import maybe_enforce_from_order_data
+
+    wallet_outcome = maybe_enforce_from_order_data(
+        order_data, api_key, is_live=not (get_analyze_mode() and not force_live)
+    )
+    if wallet_outcome is not None:
+        return wallet_outcome
+
     # If in analyze mode, route to sandbox for sandbox trading.
     #
     # force_live opts out, for a caller that already decided the pipe. The
