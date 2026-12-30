@@ -350,6 +350,12 @@ def create_app():
         wallet_nightly_summary.start()
     except Exception:
         logger.exception("Could not start the wallet nightly summary scheduler")
+    try:
+        from services import broker_relogin
+
+        broker_relogin.start(app)
+    except Exception:
+        logger.exception("Could not start the daily broker auto-relogin scheduler")
     app.register_blueprint(health_bp)  # Register Health monitoring blueprint
     app.register_blueprint(strategy_module_bp)  # Register Strategy Module blueprint
     app.register_blueprint(master_contract_status_bp)
