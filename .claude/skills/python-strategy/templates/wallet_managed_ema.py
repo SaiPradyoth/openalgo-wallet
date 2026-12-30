@@ -43,8 +43,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 import pandas as pd
+import pytz
 import requests
 from openalgo import api as OpenAlgoClient
+
+#: Market-hours decisions are always made in IST, never the host machine's own
+#: clock - a server (or a trader's laptop) set to any other timezone would
+#: otherwise compare the wrong wall-clock time against ENTRY_START/END.
+IST = pytz.timezone("Asia/Kolkata")
 
 # -----------------------------------------------------------------------------
 # OpenAlgo connection. /python fills these in by itself; to run the file
@@ -199,14 +205,20 @@ def run():
 
     held = Holding()
     last_bar_time = None
+    last_heartbeat = None
 
     while True:
-        now = datetime.now()
+        now = datetime.now(IST)
 
         if held.side and now.time() >= datetime.strptime(SQUARE_OFF, "%H:%M").time():
             do_exit(client, held, "square-off time")
 
         if not in_window(now, ENTRY_START, ENTRY_END, SQUARE_OFF) and not held.side:
+            # A once-a-minute line while waiting, so the log doesn't look
+            # stuck for hours outside the entry window - just quiet.
+            if last_heartbeat is None or (now - last_heartbeat).total_seconds() >= 60:
+                log.info("Waiting for the entry window (%s-%s IST); now %s IST", ENTRY_START, ENTRY_END, now.strftime("%H:%M:%S"))
+                last_heartbeat = now
             time.sleep(POLL_SECONDS)
             continue
 
